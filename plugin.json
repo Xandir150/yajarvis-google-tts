@@ -1,0 +1,114 @@
+{
+  "id": "google-tts",
+  "name": "Google Cloud TTS",
+  "version": "1.0.0",
+  "description": "Озвучка Google Cloud TTS для «Своего пайплайна (STT → LLM → TTS)»: русские голоса WaveNet, Chirp 3 HD и Standard со своим API-ключом. Плагин жёстко держит бесплатный объём Google: WaveNet+Standard 4 млн знаков/мес, Chirp 3 HD 1 млн/мес — запрос сверх лимита отклоняется до отправки. Выберите Google Cloud TTS на шаге TTS в профиле ассистента.",
+  "author": "ahegaocore",
+  "homepage": "https://github.com/ahegaocore/yajarvis-google-tts",
+  "kind": "rust",
+  "main": "google-tts",
+  "arch": "arm64",
+  "api": 1,
+  "category": "assistant",
+  "icon": "voice",
+  "provides": [
+    "tts"
+  ],
+  "permissions": [],
+  "min_core": "0.11.3",
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "API-ключ Google Cloud TTS",
+      "type": "password",
+      "required": true,
+      "default": "",
+      "hint": "Ключ из Google Cloud Console с включённым Cloud Text-to-Speech API. Хранится только на колонке."
+    },
+    {
+      "key": "voice",
+      "label": "Голос",
+      "type": "select",
+      "default": "ru-RU-Wavenet-C (женский, WaveNet)",
+      "options": [
+        "ru-RU-Wavenet-C (женский, WaveNet)",
+        "ru-RU-Wavenet-D (мужской, WaveNet)",
+        "ru-RU-Chirp3-HD-Aoede (женский, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Kore (женский, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Leda (женский, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Zephyr (женский, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Charon (мужской, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Fenrir (мужской, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Orus (мужской, Chirp 3 HD)",
+        "ru-RU-Chirp3-HD-Puck (мужской, Chirp 3 HD)",
+        "ru-RU-Standard-C (женский, Standard)",
+        "ru-RU-Standard-D (мужской, Standard)"
+      ],
+      "hint": "WaveNet и Standard делят бесплатные 4 млн знаков/мес, у Chirp 3 HD свои 1 млн/мес. Если ядро передаёт голос в запросе, используется он."
+    },
+    {
+      "key": "rate",
+      "label": "Скорость речи",
+      "type": "range",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "hint": "0 — обычная скорость. Плюс — быстрее, минус — медленнее."
+    },
+    {
+      "key": "pitch",
+      "label": "Высота голоса",
+      "type": "range",
+      "default": 0,
+      "min": -50,
+      "max": 50,
+      "step": 5,
+      "unit": "Гц",
+      "hint": "0 — обычная высота. Пересчитывается в полутоны приблизительно; Chirp 3 HD может игнорировать."
+    },
+    {
+      "key": "limit_wavenet",
+      "label": "Лимит WaveNet, знаков/мес",
+      "type": "number",
+      "default": 4000000,
+      "hint": "Бесплатный объём Google для WaveNet+Standard — 4 000 000 знаков/мес одним пулом. Можно уменьшить; выше free плагин не поднимет без переключателя ниже."
+    },
+    {
+      "key": "limit_chirp",
+      "label": "Лимит Chirp 3 HD, знаков/мес",
+      "type": "number",
+      "default": 1000000,
+      "hint": "Бесплатный объём Google для Chirp 3 HD — 1 000 000 знаков/мес. Можно уменьшить; выше free плагин не поднимет без переключателя ниже."
+    },
+    {
+      "key": "limit_standard",
+      "label": "Лимит Standard, знаков/мес",
+      "type": "number",
+      "default": 4000000,
+      "hint": "Standard делит бесплатный пул 4 000 000 знаков/мес с WaveNet: сумма обоих классов за пул не выйдет."
+    },
+    {
+      "key": "allow_over_free",
+      "label": "Разрешить выход за бесплатный объём (платно!)",
+      "type": "bool",
+      "default": false,
+      "hint": "ВНИМАНИЕ: при включении лимиты выше можно поднять выше free, и Google начнёт списывать деньги по своим тарифам (Chirp 3 HD заметно дороже WaveNet). По умолчанию выключено — синтез сверх free отклоняется."
+    }
+  ],
+  "actions": [
+    {
+      "id": "test",
+      "label": "Проверить ключ и синтез"
+    },
+    {
+      "id": "usage",
+      "label": "Статус счётчика знаков"
+    },
+    {
+      "id": "how-to",
+      "label": "Как включить"
+    }
+  ]
+}
