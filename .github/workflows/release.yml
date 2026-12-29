@@ -54,6 +54,7 @@ jobs:
           }
           pack aarch64-unknown-linux-musl arm64
           pack armv7-unknown-linux-musleabihf armv7
+          sha256sum jarvis-plugin-arm64.zip jarvis-plugin-armv7.zip > SHA256SUMS
       - name: Set repository topics
         continue-on-error: true
         env:
@@ -66,5 +67,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ steps.tag.outputs.tag }}" jarvis-plugin-arm64.zip jarvis-plugin-armv7.zip \
+          gh release create "${{ steps.tag.outputs.tag }}" jarvis-plugin-arm64.zip jarvis-plugin-armv7.zip SHA256SUMS \
             --title "${{ steps.tag.outputs.tag }}" --generate-notes

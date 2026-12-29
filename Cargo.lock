@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "google-tts"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "jarvis-plugin-sdk",
  "serde_json",
